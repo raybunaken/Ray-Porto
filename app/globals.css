@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #008080;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-gray-900 antialiased;
+}
+
+a,
+button {
+  @apply transition-colors duration-200;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+

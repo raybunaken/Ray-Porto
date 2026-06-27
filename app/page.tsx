@@ -1,110 +1,150 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ProjectGrid } from "@/components/project-grid";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getProjects } from "@/lib/projects";
+import { urlForImage } from "@/sanity/lib/image";
 
-export default async function HomePage() {
+export const revalidate = 60; // Revalidate setiap 60 detik
+
+export default async function Home() {
   const projects = await getProjects();
 
   return (
     <main className="min-h-screen bg-white">
       <SiteHeader />
 
+      {/* ========================================= */}
+      {/* HERO SECTION: Teks (Kiri) + Foto (Kanan) */}
+      {/* ========================================= */}
       <section className="border-b border-gray-200">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-[1.5fr_0.8fr] md:px-10 lg:px-12">
-          <div className="space-y-8">
-            <p className="uppercase text-sm tracking-[0.3em] text-gray-500">The Minimalist Collector</p>
-            <div className="space-y-5">
-              <h1 className="max-w-4xl text-4xl font-bold leading-tight text-gray-900 md:text-6xl">
-                Portfolio seorang lulusan Teknik Informatika yang mengoleksi sistem, data, dan insight yang bisa dipakai.
-              </h1>
-              <p className="max-w-2xl text-base leading-7 text-gray-600 md:text-lg">
-                Saya fokus di Python, data science, machine learning, web scraping, dan Streamlit. Saya menikmati membangun
-                pipeline yang rapi, otomasi yang tahan dipakai, dan antarmuka yang membantu orang mengambil keputusan lebih cepat.
+        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24 lg:px-12">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+            
+            {/* KOLOM KIRI: Teks & Socials */}
+            <div className="flex flex-col">
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-[#008080]">
+                Hello, I'm Dzaky 👋
               </p>
-            </div>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="#projects"
-                className="border border-gray-900 px-5 py-3 text-sm font-medium uppercase tracking-[0.2em] text-gray-900 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                Lihat Project
-              </Link>
-              <Link
-                href="/studio"
-                className="border border-gray-200 px-5 py-3 text-sm font-medium uppercase tracking-[0.2em] text-gray-900 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                Buka CMS
-              </Link>
-            </div>
-          </div>
+              
+              <h1 className="mb-6 text-4xl font-bold leading-[1.1] tracking-tight text-gray-900 md:text-5xl lg:text-[3.5rem]">
+                Data & Systems Engineer.
+              </h1>
+              
+              <p className="mb-10 max-w-xl text-[1.1rem] leading-[1.85] text-gray-600">
+                Saya lulusan Teknik Informatika yang mengoleksi sistem, data, dan insight yang bisa dipakai. Fokus membangun pipeline yang rapi, otomatisasi tahan banting, dan antarmuka analitik yang membantu pengambilan keputusan.
+              </p>
 
-          <div className="grid gap-px border border-gray-200 bg-gray-200">
-            <div className="bg-white p-6">
-              <p className="text-sm uppercase tracking-[0.2em] text-gray-500">Background</p>
-              <p className="mt-3 text-lg font-semibold text-gray-900">Informatics Engineering Graduate</p>
+              {/* Tombol Utama */}
+              <div className="mb-12 flex flex-wrap gap-4">
+                <Link
+                  href="#projects"
+                  className="bg-gray-900 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#008080]"
+                >
+                  Lihat Project
+                </Link>
+                <Link
+                  href="/studio"
+                  className="border border-gray-200 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-gray-900 transition-colors hover:border-gray-900"
+                >
+                  Buka CMS
+                </Link>
+              </div>
+
+              {/* Social Links */}
+              <div className="flex flex-col gap-4 border-t border-gray-200 pt-8">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+                  Connect & Explore
+                </p>
+                <div className="flex flex-wrap gap-6">
+                  <Link href="https://www.linkedin.com/in/dzaky-rayssa-buntoro-b13694318/" target="_blank" rel="noreferrer" className="text-sm font-bold uppercase tracking-[0.1em] text-gray-500 transition-colors hover:text-[#008080]">
+                    LinkedIn ↗
+                  </Link>
+                  <Link href="https://github.com/raybunaken" target="_blank" rel="noreferrer" className="text-sm font-bold uppercase tracking-[0.1em] text-gray-500 transition-colors hover:text-[#008080]">
+                    GitHub ↗
+                  </Link>
+                  <Link href="https://www.kaggle.com/dzakyrayssa" target="_blank" rel="noreferrer" className="text-sm font-bold uppercase tracking-[0.1em] text-gray-500 transition-colors hover:text-[#008080]">
+                    Kaggle ↗
+                  </Link>
+                  <Link href="https://medium.com/@raybunaken" target="_blank" rel="noreferrer" className="text-sm font-bold uppercase tracking-[0.1em] text-gray-500 transition-colors hover:text-[#008080]">
+                    Medium ↗
+                  </Link>
+                </div>
+              </div>
             </div>
-            <div className="bg-white p-6">
-              <p className="text-sm uppercase tracking-[0.2em] text-gray-500">Current Focus</p>
-              <p className="mt-3 text-lg font-semibold text-gray-900">Automation, analytics pipelines, and ML-powered insight extraction</p>
+
+            {/* KOLOM KANAN: Foto Portrait */}
+            <div className="relative mx-auto w-full max-w-[400px] lg:max-w-full lg:ml-auto">
+              <div className="absolute -inset-3 bg-gray-50 border border-gray-200 translate-x-3 translate-y-3"></div>
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-200 border border-gray-200">
+                <Image
+                  src="/dzaky_pp.jpg"
+                  alt="Dzaky Profile"
+                  fill
+                  className="object-cover object-top grayscale hover:grayscale-0 transition-all duration-500"
+                  priority
+                />
+              </div>
             </div>
-            <div className="bg-white p-6">
-              <p className="text-sm uppercase tracking-[0.2em] text-gray-500">Experience Highlights</p>
-              <p className="mt-3 text-lg font-semibold text-gray-900">Digital property operations, BI hackathon prototype work, and IT support foundations</p>
-            </div>
+
           </div>
         </div>
       </section>
 
-      <section className="border-b border-gray-200">
-        <div className="mx-auto grid max-w-7xl gap-px border-x border-gray-200 bg-gray-200 md:grid-cols-3">
-          {[
-            "Python, Selenium, BeautifulSoup, Streamlit, and practical data tooling.",
-            "Machine learning and sentiment analysis projects focused on review intelligence.",
-            "Operational thinking shaped by tracking, sales support, and reporting workflows."
-          ].map((item) => (
-            <div key={item} className="bg-white p-6 md:p-8">
-              <p className="text-sm uppercase tracking-[0.2em] text-gray-500">Collection Note</p>
-              <p className="mt-4 text-base leading-7 text-gray-700">{item}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="projects" className="mx-auto max-w-7xl px-6 py-16 md:px-10 lg:px-12">
-        <div className="mb-10 flex flex-col gap-4 border-b border-gray-200 pb-6 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-3">
-            <p className="uppercase text-sm tracking-[0.3em] text-gray-500">Selected Projects</p>
-            <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">Arsip kerja yang rapi, teknis, dan siap berkembang.</h2>
-          </div>
-          <p className="max-w-xl text-sm leading-6 text-gray-600">
-            Data di bawah ini akan otomatis mengambil konten dari Sanity jika environment variable sudah diisi. Kalau belum, halaman tetap
-            tampil lengkap memakai dummy data yang disusun sesuai profil kamu.
-          </p>
-        </div>
-
-        <ProjectGrid projects={projects} />
-      </section>
-
-      <section className="border-t border-gray-200">
-        <div className="mx-auto grid max-w-7xl gap-px border-x border-gray-200 bg-gray-200 md:grid-cols-2">
-          <div className="bg-white p-8 md:p-10">
-            <p className="text-sm uppercase tracking-[0.2em] text-gray-500">Capabilities</p>
-            <ul className="mt-5 space-y-3 text-base text-gray-800">
-              <li>Python untuk otomasi, scraping, analisis, dan integrasi data.</li>
-              <li>Machine learning untuk klasifikasi sentimen dan ekstraksi insight.</li>
-              <li>Streamlit untuk dashboard interaktif dan delivery yang cepat.</li>
-              <li>Operational mindset dari pengalaman tracking dan sales support.</li>
-            </ul>
-          </div>
-          <div className="bg-white p-8 md:p-10">
-            <p className="text-sm uppercase tracking-[0.2em] text-gray-500">Best Fit</p>
-            <p className="mt-5 max-w-xl text-base leading-7 text-gray-700">
-              Cocok untuk peran yang membutuhkan kombinasi eksekusi teknis, rasa ingin tahu pada data, dan kemampuan menerjemahkan masalah
-              operasional menjadi sistem yang lebih efisien.
+      {/* ========================================= */}
+      {/* HIGHLIGHT BOXES */}
+      {/* ========================================= */}
+      <section className="border-b border-gray-200 bg-gray-50/30">
+        <div className="mx-auto grid max-w-7xl md:grid-cols-3">
+          <div className="border-b border-gray-200 p-8 md:border-b-0 md:border-r lg:p-12">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Background</p>
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-gray-700">
+              Informatics Engineering Graduate with strong foundations in IT support and data structures.
             </p>
           </div>
+          <div className="border-b border-gray-200 p-8 md:border-b-0 md:border-r lg:p-12">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Current Focus</p>
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-gray-700">
+              Automation, analytics pipelines, web scraping, and ML-powered insight extraction using Python.
+            </p>
+          </div>
+          <div className="p-8 lg:p-12">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Tech Stack</p>
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-gray-700">
+              Python, Selenium, BeautifulSoup, Streamlit, Pandas, Next.js, and practical data tooling.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================= */}
+      {/* PROJECT GRID SECTION */}
+      {/* ========================================= */}
+      <section id="projects">
+        <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 lg:px-12 lg:py-24">
+          <div className="mb-16 grid gap-8 md:grid-cols-[1fr_1fr] lg:gap-12 text-left">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#008080]">
+                Selected Projects
+              </p>
+              <h2 className="mt-4 text-3xl font-bold leading-tight text-gray-900 md:text-4xl">
+                Arsip kerja yang rapi, teknis, dan siap berkembang.
+              </h2>
+            </div>
+            <div className="flex items-end">
+              <p className="text-[1.05rem] leading-relaxed text-gray-600">
+                Data di bawah ini ditarik secara otomatis dari Sanity CMS. Filter menggunakan tag untuk melihat kategori project yang spesifik.
+              </p>
+            </div>
+          </div>
+
+          <ProjectGrid
+            projects={projects.map((p) => ({
+              ...p,
+              imageUrl: p.mainImage ? urlForImage(p.mainImage).width(800).url() : undefined
+            }))}
+          />
         </div>
       </section>
 
